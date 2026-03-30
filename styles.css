@@ -1,0 +1,1724 @@
+/* Сброс стилей и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f0 45%, #e8d4d4 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Анимация загрузки — светлый фон, красный крест по центру */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #ffffff 0%, #fff8f8 45%, #ffeaea 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-cross-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(32vw, 140px);
+    height: min(32vw, 140px);
+}
+
+.loading-cross {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: loading-cross-pop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loading-cross-arm {
+    fill: #e30613;
+    transform-origin: 50px 50px;
+    opacity: 0;
+}
+
+.loading-cross-arm--v {
+    animation: loading-cross-arm-v 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loading-cross-arm--h {
+    animation: loading-cross-arm-h 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes loading-cross-pop {
+    0% { transform: scale(0.92); filter: drop-shadow(0 0 0 rgba(227, 6, 19, 0)); }
+    55% { transform: scale(1); filter: drop-shadow(0 8px 24px rgba(227, 6, 19, 0.25)); }
+    100% { transform: scale(1); filter: drop-shadow(0 4px 16px rgba(227, 6, 19, 0.18)); }
+}
+
+@keyframes loading-cross-arm-v {
+    0% { opacity: 0; transform: scaleY(0); }
+    35% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes loading-cross-arm-h {
+    0%, 28% { opacity: 0; transform: scaleX(0); }
+    65% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 1; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-cross,
+    .loading-cross-arm--v,
+    .loading-cross-arm--h {
+        animation: none;
+    }
+    .loading-cross-arm { opacity: 1; }
+    .loading-cross-arm--v { transform: scaleY(1); }
+    .loading-cross-arm--h { transform: scaleX(1); }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Prevent scroll during loader */
+.lock-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.loading-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    background: white;
+    border-radius: 2px;
+    animation: loading 2s ease-in-out infinite;
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Основной контент */
+.main-content {
+    opacity: 1;
+    transition: opacity 0.5s ease-in;
+}
+
+.main-content.hidden {
+    opacity: 0;
+}
+
+/* Шапка */
+.header {
+    background: white;
+    padding: 40px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.profile-head-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.profile-image {
+    overflow: hidden;
+    border: none;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.profile-image--square {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    margin: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.name-line {
+    display: block;
+    line-height: 1.2;
+    color: #333;
+    font-weight: 700;
+}
+
+.name-line--given {
+    font-size: clamp(1.22rem, 4.8vw, 1.72rem);
+    margin-bottom: 5px;
+}
+
+.name-line--family {
+    font-size: clamp(1.42rem, 5.5vw, 2.05rem);
+    font-weight: 800;
+}
+
+.profile-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    width: 100%;
+    max-width: 340px;
+}
+
+.profile-header-actions .medical-card-btn {
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+a.medical-card-btn {
+    text-decoration: none;
+}
+
+.medical-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 2px solid #c41e3a;
+    background: linear-gradient(135deg, #ffffff 0%, #ffe8e8 50%, #e30613 100%);
+    color: #1a1a1a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: transform 0.06s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.medical-card-btn:hover {
+    box-shadow: 0 8px 24px rgba(227, 6, 19, 0.25);
+    filter: brightness(1.03);
+}
+
+.medical-card-btn:active {
+    transform: scale(0.98);
+}
+
+.medical-card-btn:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 3px;
+}
+
+.medical-card-btn--112 {
+    border-color: #9a0f18;
+    background: linear-gradient(135deg, #f01824 0%, #c50512 45%, #8f0812 100%);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.medical-card-btn--112:hover {
+    box-shadow: 0 8px 28px rgba(227, 6, 19, 0.45);
+    filter: brightness(1.06);
+}
+
+.medical-card-btn--112:active {
+    transform: scale(0.98);
+}
+
+.medical-card-btn--112:focus-visible {
+    outline-color: #fff;
+}
+
+/* Секции */
+section {
+    background: white;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+section h2 {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe8e8 40%, #e30613 100%);
+    color: #1a1a1a;
+    padding: 20px;
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+h2.section-heading-first-aid {
+    font-size: clamp(0.76rem, 2.05vw, 1.02rem);
+    padding: 12px 14px;
+    white-space: nowrap;
+    letter-spacing: 0.025em;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Контактная информация */
+.contact-section .container {
+    padding: 30px 20px;
+}
+
+.contact-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-item--static {
+    cursor: default;
+}
+
+.contact-item--static:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.vitals-plain-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.vitals-plain-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.vitals-plain-row:first-child {
+    padding-top: 0;
+}
+
+.vitals-plain-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.vitals-plain-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.vitals-plain-value {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.5;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: #c41e3a;
+    width: 30px;
+    text-align: center;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-details .label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.contact-details a,
+.contact-details span {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-details a:hover {
+    color: #e30613;
+}
+
+/* О себе */
+.about-section .container {
+    padding: 30px 20px;
+}
+
+.about-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Навыки */
+.skills-section .container {
+    padding: 30px 20px;
+}
+
+.skills-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skill-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.skill-level {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #c41e3a 0%, #e30613 100%);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+/* Социальные сети */
+.social-section .container {
+    padding: 30px 20px;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px;
+    height: 96px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--silver-2);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(204, 35, 18, 0.2);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    overflow: hidden;
+}
+
+.social-item:hover {
+    background: white;
+    border-color: #e30613;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(227, 6, 19, 0.2);
+}
+
+.social-item i {
+    font-size: 1.8rem;
+    color: #c41e3a;
+}
+
+.social-item span {
+    font-weight: 500;
+}
+
+/* Project logos inside items */
+/* Allow both background-image and inline img; hide img when bg used */
+.social-item img {
+    display: block;
+    width: 92%;
+    height: auto;
+    max-height: 60px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+}
+
+/* Памятки первой помощи — те же карточки, что контакты (иконка + подпись + текст) */
+a.contact-item.first-aid-link {
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a.contact-item.first-aid-link .contact-details span {
+    font-weight: 500;
+}
+
+.first-aid-link:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 2px;
+}
+
+/* Быстрые действия */
+.actions-section .container {
+    padding: 30px 20px;
+}
+
+.actions-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe4e4 35%, #e30613 100%);
+    color: #1a1a1a;
+}
+
+.action-btn.secondary {
+    background: white;
+    color: #c41e3a;
+    border: 2px solid #e30613;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(227, 6, 19, 0.28);
+}
+
+.action-btn.primary:hover {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffd4d4 40%, #c41e3a 100%);
+}
+
+.action-btn.secondary:hover {
+    background: #e30613;
+    color: white;
+}
+
+/* Футер */
+.footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+    .header {
+        padding: 14px 0;
+        margin-bottom: 10px;
+    }
+
+    .profile-section {
+        gap: 10px;
+    }
+
+    .profile-head-row {
+        max-width: 100%;
+        padding: 0 2px;
+        gap: 12px;
+    }
+
+    .profile-header-actions {
+        gap: 8px;
+    }
+
+    .profile-image--square {
+        width: 88px;
+        height: 88px;
+    }
+
+    .name-line--given {
+        font-size: clamp(1.28rem, 5.2vw, 1.62rem);
+    }
+
+    .name-line--family {
+        font-size: clamp(1.48rem, 6vw, 1.88rem);
+    }
+
+    section {
+        margin-bottom: 10px;
+        border-radius: 12px;
+    }
+
+    section h2 {
+        padding: 10px 12px;
+        font-size: clamp(0.88rem, 3.2vw, 1.05rem);
+    }
+
+    .section-heading-first-aid {
+        font-size: clamp(0.66rem, 3.05vw, 0.84rem);
+        padding: 7px 10px;
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .contact-section .container,
+    .social-section .container,
+    .save-contact-section .container {
+        padding: 10px 12px;
+    }
+
+    .contact-grid {
+        gap: 8px;
+    }
+
+    .contact-item {
+        padding: 11px 12px;
+        gap: 12px;
+    }
+
+    .footer {
+        margin-top: 8px;
+        padding: 6px 0 max(6px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer .container {
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    .footer p {
+        font-size: clamp(0.52rem, 2.35vw, 0.68rem);
+        line-height: 1.28;
+        letter-spacing: 0.01em;
+        opacity: 0.85;
+        max-width: 100%;
+    }
+
+    .save-contact-btn {
+        padding: 12px 14px;
+    }
+}
+
+/* Адаптивность для планшетов */
+@media (min-width: 768px) {
+    .profile-head-row {
+        justify-content: center;
+    }
+
+    .profile-image--square {
+        width: 120px;
+        height: 120px;
+    }
+
+    .name-line--given {
+        font-size: clamp(1.4rem, 2.8vw, 1.75rem);
+    }
+
+    .name-line--family {
+        font-size: clamp(1.75rem, 3.4vw, 2.15rem);
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Адаптивность для десктопов */
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 40px;
+    }
+    
+    .header {
+        padding: 60px 0;
+    }
+    
+    .name-line--given {
+        font-size: 1.85rem;
+    }
+
+    .name-line--family {
+        font-size: 2.55rem;
+    }
+
+    .medical-card-btn {
+        font-size: 0.9rem;
+        padding: 15px 26px;
+    }
+    
+    section h2 {
+        font-size: 1.5rem;
+        padding: 25px;
+    }
+
+    h2.section-heading-first-aid {
+        font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+        padding: 14px 22px;
+    }
+    
+    .contact-section .container,
+    .about-section .container,
+    .skills-section .container,
+    .social-section .container,
+    .actions-section .container {
+        padding: 40px;
+    }
+}
+
+/* Адаптивность для больших экранов */
+@media (min-width: 1200px) {
+    .container {
+        padding: 0 60px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .name-line--given {
+        font-size: 1.95rem;
+    }
+
+    .name-line--family {
+        font-size: 2.75rem;
+    }
+}
+
+/* Анимации появления */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+section:nth-child(2) { animation-delay: 0.1s; }
+section:nth-child(3) { animation-delay: 0.2s; }
+section:nth-child(4) { animation-delay: 0.3s; }
+section:nth-child(5) { animation-delay: 0.4s; }
+section:nth-child(6) { animation-delay: 0.5s; }
+
+/* Улучшения для мобильных устройств */
+@media (max-width: 480px) {
+    .profile-header-actions {
+        max-width: none;
+    }
+
+    .medical-card-btn {
+        font-size: 0.78rem;
+        padding: 12px 16px;
+    }
+
+    .profile-image--square {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .contact-item {
+        padding: 12px;
+    }
+    
+    .social-item {
+        padding: 15px;
+    }
+
+    .footer {
+        padding: 5px 0 max(4px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer p {
+        font-size: clamp(0.48rem, 2.15vw, 0.62rem);
+        line-height: 1.22;
+    }
+
+    .action-btn {
+        padding: 15px 20px;
+    }
+    
+    .loading-text h2 {
+        font-size: 1.3rem;
+    }
+    
+    .loading-bar {
+        width: 180px;
+    }
+    
+    .loading-content {
+        padding: 20px;
+    }
+}
+
+/* Оптимизация для очень маленьких экранов */
+@media (max-width: 320px) {
+    .loading-text h2 {
+        font-size: 1.2rem;
+    }
+    
+    .loading-bar {
+        width: 160px;
+    }
+    
+    .loading-content {
+        padding: 15px;
+    }
+}
+
+/* Поддержка темной темы */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1f1212 0%, #140a0a 50%, #0d0606 100%);
+    }
+    
+    .header,
+    section {
+        background: #1e1e2e;
+        color: #e0e0e0;
+    }
+    
+    .name-line {
+        color: #e0e0e0;
+    }
+    
+    .contact-item,
+    .social-item {
+        background: #2a2a3e;
+        color: #e0e0e0;
+    }
+    
+    .contact-details .label {
+        color: #a0a0a0;
+    }
+    
+    .about-content p {
+        color: #c0c0c0;
+    }
+}
+
+/* === Тёмная тема со стеклом: бело-красный градиент фона (Красный Крест) === */
+
+/* Палитра: белый + красный (стиль Красного Креста) */
+:root {
+    --rc-red: #e30613;
+    --rc-red-soft: rgba(227, 6, 19, 0.22);
+    --rc-red-glow: rgba(227, 6, 19, 0.14);
+    --rc-deep-1: #2a1010;
+    --rc-deep-2: #1a0a0a;
+}
+
+/* Silver palette for metallic text */
+:root {
+    --silver-1: #f2f4f5;
+    --silver-2: #d9dee2;
+    --silver-3: #b7bdc3;
+    --silver-4: #8f979f;
+    --silver-5: #69727a;
+}
+
+body {
+    color: var(--silver-2);
+    /* Слои: белые блики, мягкое красное свечение, тёмная красноватая база */
+    background:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 245, 245, 0.08) 10%,
+            rgba(227, 6, 19, 0.06) 22%,
+            rgba(255, 255, 255, 0) 34%
+        ),
+        radial-gradient(900px 600px at 0% 8%, rgba(227, 6, 19, 0.22) 0%, rgba(227, 6, 19, 0) 46%),
+        radial-gradient(900px 700px at 82% 38%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(1200px 900px at 50% 100%, rgba(35, 12, 12, 0.82) 0%, rgba(22, 8, 8, 0.94) 62%),
+        linear-gradient(135deg, #faf5f5 0%, #f0e4e4 12%, var(--rc-deep-1) 42%, #221010 72%, var(--rc-deep-2) 100%);
+    background-size: 130% 130%, 150% 150%, 140% 140%, 130% 130%, 120% 120%;
+    animation: gradient-move 40s ease-in-out infinite alternate;
+}
+
+/* Pause heavy background animation during loader */
+body.lock-scroll {
+    animation-play-state: paused;
+}
+
+@keyframes gradient-move {
+    0%   { background-position: 5% 5%,   0% 0%,   10% 10%,   0% 100%, 0% 0%; }
+    50%  { background-position: 15% 20%, 15% 10%, 25% 20%, 30% 70%, 20% 20%; }
+    100% { background-position: 25% 35%, 30% 20%, 35% 30%, 40% 60%, 30% 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+}
+
+.header,
+section,
+.footer {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--silver-2);
+    border: 1px solid rgba(204, 35, 18, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+section h2 {
+    background: none;
+    color: var(--silver-2);
+    text-shadow: none;
+}
+
+.name-line {
+    color: var(--silver-2);
+}
+
+.medical-card-btn {
+    border-color: rgba(227, 6, 19, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--silver-1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.medical-card-btn:hover {
+    background: rgba(227, 6, 19, 0.14);
+    border-color: rgba(227, 6, 19, 0.65);
+    box-shadow: 0 8px 28px rgba(227, 6, 19, 0.2);
+    filter: none;
+}
+
+.medical-card-btn--112 {
+    border-color: rgba(255, 100, 100, 0.55);
+    background: linear-gradient(145deg, rgba(227, 6, 19, 0.55), rgba(90, 8, 12, 0.85));
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.medical-card-btn--112:hover {
+    background: linear-gradient(145deg, rgba(240, 30, 40, 0.65), rgba(110, 10, 16, 0.9));
+    border-color: rgba(255, 140, 140, 0.65);
+    box-shadow: 0 10px 32px rgba(227, 6, 19, 0.35);
+    filter: none;
+}
+
+.contact-item,
+.social-item {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--silver-2);
+    border: 1px solid rgba(204, 35, 18, 0.2);
+}
+
+.contact-item--static:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(204, 35, 18, 0.2);
+}
+
+.contact-item i,
+.social-item i { color: var(--silver-2); }
+
+.contact-details .label { color: var(--silver-2); }
+
+.contact-details a,
+.contact-details span { color: var(--silver-2); }
+
+.contact-details.vitals-plain .vitals-plain-row {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.contact-details.vitals-plain .vitals-plain-label {
+    color: var(--silver-4);
+}
+
+.contact-details.vitals-plain .vitals-plain-value {
+    color: var(--silver-1);
+}
+
+.contact-details a:hover { color: var(--silver-1); }
+
+.social-item:hover {
+    background: rgba(204, 35, 18, 0.08);
+    border-color: rgba(204, 35, 18, 0.35);
+    color: var(--silver-1);
+}
+
+a.contact-item.first-aid-link:hover {
+    background: rgba(204, 35, 18, 0.08);
+    border-color: rgba(204, 35, 18, 0.35);
+    color: var(--silver-1);
+}
+
+.action-btn.primary {
+    background: transparent;
+    color: var(--silver-2);
+    border: 2px solid var(--silver-2);
+}
+
+.action-btn.primary:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.action-btn.secondary {
+    background: transparent;
+    color: var(--silver-2);
+    border: 2px solid var(--silver-2);
+}
+
+.action-btn.secondary:hover {
+    background: rgba(255,255,255,0.06);
+    color: var(--silver-2);
+}
+
+/* Save contact button */
+.save-contact-section .container { padding: 20px; }
+.save-contact-btn {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 2px solid var(--silver-2);
+    background: rgba(255,255,255,0.04);
+    color: var(--silver-2);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background 0.2s ease, transform 0.06s ease;
+}
+.save-contact-btn:active { transform: scale(0.98); }
+.save-contact-btn:hover { background: rgba(255,255,255,0.08); }
+
+.skill-level { background: rgba(255,255,255,0.08); }
+.skill-bar { background: linear-gradient(90deg, #7e1422 0%, #a51a28 100%); }
+
+.footer {
+    background: transparent;
+    border-top: 1px solid rgba(227, 6, 19, 0.22);
+}
+
+/* Модальное окно медицинской карты — в стиле стеклянных карточек сайта */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: rgba(35, 18, 18, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid rgba(204, 35, 18, 0.28);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    animation: modal-panel-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.modal-panel:not(.modal-panel--medical) {
+    max-height: min(90vh, 780px);
+}
+
+@supports (height: 100dvh) {
+    .modal-panel:not(.modal-panel--medical) {
+        max-height: min(90dvh, 780px);
+    }
+}
+
+/* Медкарта: компактное окно по высоте контента, без «пустой» простыни */
+.modal-panel.modal-panel--medical {
+    max-width: min(440px, 96vw);
+    max-height: min(calc(100vh - 20px), 92vh);
+    height: auto;
+    min-height: 0;
+}
+
+@supports (height: 100dvh) {
+    .modal-panel.modal-panel--medical {
+        max-height: calc(100dvh - 16px);
+    }
+}
+
+@keyframes modal-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-panel {
+        animation: none;
+    }
+}
+
+.modal-panel-inner {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding:
+        max(52px, calc(env(safe-area-inset-top, 0px) + 40px))
+        max(18px, env(safe-area-inset-right, 0px))
+        max(24px, env(safe-area-inset-bottom, 0px))
+        max(18px, env(safe-area-inset-left, 0px));
+}
+
+.modal-panel--medical .modal-panel-inner {
+    padding:
+        max(44px, calc(env(safe-area-inset-top, 0px) + 32px))
+        12px
+        max(12px, env(safe-area-inset-bottom, 0px))
+        12px;
+    max-height: min(78vh, calc(100vh - 48px));
+}
+
+@supports (height: 100dvh) {
+    .modal-panel--medical .modal-panel-inner {
+        max-height: min(78dvh, calc(100dvh - 48px));
+    }
+}
+
+/* Плотная вёрстка содержимого медкарты */
+.modal-panel--medical .medical-modal-eyebrow {
+    margin-bottom: 8px;
+    padding: 5px 12px;
+    font-size: 0.64rem;
+}
+
+.modal-panel--medical .medical-modal-headline {
+    margin-bottom: 12px;
+    font-size: clamp(0.95rem, 4vw, 1.38rem);
+}
+
+.modal-panel--medical .medical-modal-block {
+    margin-bottom: 12px;
+}
+
+.modal-panel--medical .medical-modal-subtitle {
+    margin-bottom: 8px;
+    padding: 6px 10px 6px 12px;
+    font-size: 0.8rem;
+}
+
+.modal-panel--medical .medical-first-aid-list {
+    gap: 8px;
+}
+
+.modal-panel--medical .medical-aid-step {
+    padding: 9px 10px;
+    gap: 5px;
+    border-radius: 10px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.modal-panel--medical .aid-step-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.modal-panel--medical .aid-index {
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.modal-panel--medical .aid-tag {
+    margin-bottom: 0;
+    padding: 2px 7px;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-panel--medical .aid-line {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    margin: 0;
+    padding-left: calc(26px + 10px);
+}
+
+.modal-panel--medical .medical-modal-block--allergies {
+    margin-bottom: 8px;
+}
+
+.modal-panel--medical .allergy-compact {
+    margin-top: 0;
+    border-radius: 10px;
+}
+
+.modal-panel--medical .allergy-compact-heading {
+    padding: 7px 10px 6px;
+    font-size: 0.72rem;
+}
+
+.modal-panel--medical .allergy-row {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 8px;
+}
+
+.modal-panel--medical .allergy-mark {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+}
+
+.modal-close {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(204, 35, 18, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--silver-1);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.06s ease;
+}
+
+.modal-close:hover {
+    background: rgba(227, 6, 19, 0.16);
+    border-color: rgba(227, 6, 19, 0.5);
+    color: #fff;
+}
+
+.modal-close:active {
+    transform: scale(0.96);
+}
+
+.modal-close:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 2px;
+}
+
+.medical-modal-eyebrow {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 240, 240, 0.95);
+    margin: 0 auto 12px;
+    padding: 7px 16px;
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - 56px);
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(227, 6, 19, 0.35), rgba(255, 255, 255, 0.12), rgba(227, 6, 19, 0.28));
+    border: 1px solid rgba(227, 6, 19, 0.45);
+    box-shadow: 0 4px 16px rgba(227, 6, 19, 0.15);
+}
+
+.medical-modal-headline {
+    text-align: center;
+    font-size: clamp(1.2rem, 5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    margin: 0 0 22px;
+    padding: 0 4px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 0%, #ffd4d4 45%, #e30613 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+@supports not (background-clip: text) {
+    .medical-modal-headline {
+        color: var(--silver-1);
+        -webkit-text-fill-color: var(--silver-1);
+        filter: none;
+    }
+}
+
+.medical-modal-block {
+    margin-bottom: 22px;
+}
+
+.medical-modal-block:last-child {
+    margin-bottom: 0;
+}
+
+.medical-modal-subtitle {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--silver-1);
+    margin: 0 0 14px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(204, 35, 18, 0.22);
+    border-left: 4px solid #e30613;
+    background: rgba(227, 6, 19, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.medical-first-aid-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.medical-aid-step {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 14px 14px 14px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(204, 35, 18, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.aid-step-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.aid-index {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(145deg, #e30613, #9a0f18);
+    box-shadow: 0 2px 8px rgba(227, 6, 19, 0.35);
+}
+
+.aid-tag {
+    display: inline-block;
+    margin-bottom: 0;
+    padding: 3px 10px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffc9c9;
+    background: rgba(227, 6, 19, 0.22);
+    border-radius: 6px;
+    border: 1px solid rgba(227, 6, 19, 0.35);
+}
+
+.aid-line {
+    margin: 0;
+    padding-left: calc(32px + 12px);
+    font-size: clamp(0.9rem, 3.5vw, 0.98rem);
+    line-height: 1.55;
+    color: var(--silver-1);
+    font-weight: 500;
+}
+
+/* Аллергии в медмодалке: один блок, строка = название + символ справа */
+.allergy-compact {
+    border-radius: 12px;
+    border: 1px solid rgba(204, 35, 18, 0.22);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    margin-top: 0;
+}
+
+.allergy-compact-heading {
+    margin: 0;
+    padding: 10px 12px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--silver-1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(227, 6, 19, 0.06);
+}
+
+.allergy-compact-rows {
+    margin: 0;
+    padding: 0;
+}
+
+.allergy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.allergy-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.allergy-row:last-child {
+    border-bottom: none;
+}
+
+.allergy-name {
+    color: var(--silver-1);
+    min-width: 0;
+    flex: 1;
+}
+
+.allergy-mark {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.allergy-mark--yes {
+    color: #fff;
+    background: rgba(227, 6, 19, 0.42);
+    border: 1px solid rgba(255, 130, 130, 0.55);
+    box-shadow: 0 0 12px rgba(227, 6, 19, 0.2);
+}
+
+.allergy-mark--no {
+    color: #c8e6c9;
+    background: rgba(76, 175, 80, 0.2);
+    border: 1px solid rgba(129, 199, 132, 0.5);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.12);
+}
+
+/* Узкие экраны: модалки и шапка медкарты */
+@media (max-width: 540px) {
+    .modal-panel {
+        max-height: min(92vh, 820px);
+        border-radius: 14px;
+    }
+
+    @supports (height: 100dvh) {
+        .modal-panel {
+            max-height: min(92dvh, 820px);
+        }
+    }
+
+    .modal-panel-inner {
+        padding-top: max(50px, calc(env(safe-area-inset-top, 0px) + 36px));
+        padding-left: max(14px, env(safe-area-inset-left, 0px));
+        padding-right: max(14px, env(safe-area-inset-right, 0px));
+    }
+
+    .medical-modal-eyebrow {
+        max-width: 100%;
+        width: 100%;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        box-sizing: border-box;
+    }
+
+    .medical-modal-headline {
+        margin-bottom: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .aid-line {
+        font-size: 0.88rem;
+    }
+
+    .allergy-row {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Модальное окно: контакты родственников */
+.relatives-modal-title {
+    text-align: center;
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--silver-1);
+    margin: 0 0 20px;
+    padding: 0 6px;
+    line-height: 1.35;
+}
+
+.relatives-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.relative-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 18px 18px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(204, 35, 18, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.relative-card-text {
+    flex: 1;
+    min-width: min(100%, 200px);
+}
+
+.relative-name {
+    margin: 0 0 6px;
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.25;
+}
+
+.relative-relation {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffc9c9;
+    background: rgba(227, 6, 19, 0.22);
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(227, 6, 19, 0.35);
+}
+
+.relative-phone {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--silver-2);
+    letter-spacing: 0.02em;
+}
+
+.relative-call-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 14px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(227, 6, 19, 0.45);
+    background: linear-gradient(145deg, rgba(227, 6, 19, 0.35), rgba(154, 15, 24, 0.55));
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.06s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 4px 16px rgba(227, 6, 19, 0.25);
+}
+
+.relative-call-btn:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 22px rgba(227, 6, 19, 0.35);
+    color: #fff;
+}
+
+.relative-call-btn:active {
+    transform: scale(0.98);
+}
+
+.relative-call-btn:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .relative-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .relative-call-btn {
+        width: 100%;
+        padding: 16px 20px;
+    }
+}
